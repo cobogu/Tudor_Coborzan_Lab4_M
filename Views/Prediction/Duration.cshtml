@@ -1,0 +1,51 @@
+﻿@model Tudor_Coborzan_Lab4_M.DurationPredictionModel.ModelInput
+
+@{
+    ViewData["Title"] = "Duration Prediction";
+}
+
+<h2>Duration Prediction (Trip Time)</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Duration">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="Trip_distance" class="control-label">Distanta (KM)</label>
+                <input asp-for="Trip_distance" class="form-control" />
+                <span asp-validation-for="Trip_distance" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Passenger_count" class="control-label">Nr Pasageri</label>
+                <input asp-for="Passenger_count" type="number" class="form-control" />
+                <span asp-validation-for="Passenger_count" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Payment_type" class="control-label">Tip Plata</label>
+                <select asp-for="Payment_type" class="form-control">
+                    <option value="CSH">Cash</option>
+                    <option value="CRD">Credit</option>
+                </select>
+            </div>
+
+            <br />
+            <div class="form-group">
+                <input type="submit" value="Estimează Timpul" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+
+    <div class="col-md-4 offset-md-1">
+        @if (ViewBag.Duration != null)
+        {
+            <div class="alert alert-success">
+                <h3>Rezultat Estimare</h3>
+                <h4>Durata: @ViewBag.Duration secunde</h4>
+                <p>(Aproximativ @(ViewBag.Duration / 60) minute)</p>
+            </div>
+        }
+    </div>
+</div>
